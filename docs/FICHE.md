@@ -11,11 +11,23 @@ ecrire a la main, dettes,remboursement,calcul du sol de ses clients.
 
 ## Ecran prevu
 1.Liste des clients et recherche par nom ou surnom
+
+
 2.Fiche client : credits,rembourcement,solde
+
+
 3.Formulaire d'ajout/suprimer de clients
+
+
 4.Formulaire d'ajout/supprimer de credits(avec avertissement de plafond)
+
+
 5.Historiques des credits
+
+
 6.Historigramme d'anienneté des dettes: mois-semaines-jours
+
+
 7.Historique credits: nom, prenom, date, heure, motif, montant.
 
 
