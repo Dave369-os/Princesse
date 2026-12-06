@@ -3,7 +3,7 @@
 ## La personne servi
 NOUMBISSI Barthelemy resident de OLEMBE-YAOUNDE
 
-## Son besion 
+## Son besoin 
 suivre les dettes de ses clients sans cahier papier.
 
 ## Ce qu'il fait aujourd'huit sans l'application
