@@ -1,15 +1,15 @@
-# Fiche:  carnet de credit(AN1-1071)
+# HABEUM
 
-## La personne servi
+## La personne servie
 NOUMBISSI Barthelemy resident de OLEMBE-YAOUNDE
 
 ## Son besoin 
 suivre les dettes de ses clients sans cahier papier.
 
-## Ce qu'il fait aujourd'huit sans l'application
+## Ce qu'il fait aujourd'hui sans l'application
 ecrire a la main, dettes,remboursement,calcul du sol de ses clients.
 
-## Ecran prevu
+## Ecrans prevus
 1.Liste des clients et recherche par nom ou surnom
 
 
