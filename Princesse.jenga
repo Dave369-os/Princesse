@@ -12,7 +12,7 @@ with workspace("Princesse"):
         TargetOS.WEB,
     ])
     targetarchs([TargetArch.X86_64, TargetArch.ARM64, TargetArch.WASM32])
-    startproject("Game")
+    #startproject("Game")
 
     # Android SDK/NDK paths
     androidsdkpath(os.getenv("ANDROID_SDK_ROOT", ""))
