@@ -1,7 +1,7 @@
 # HABEUM
 
 ## La personne servie
-NOUMBISSI Barthelemy resident de OLEMBE-YAOUNDE
+CHINDA WEMBE resident de OLEMBE-YAOUNDE
 
 ## Son besoin 
 suivre les dettes de ses clients sans cahier papier.
