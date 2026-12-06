@@ -1,0 +1,4 @@
+[
+  {"directory": "C:\\Users\\PC\\projet\\Princesse\\modele", "command": "\"C:/Users/PC/AppData/Local/Programs/NKCode/tools/compilers/llvm-mingw/bin/x86_64-w64-mingw32-clang++.exe\" -std=c++17 -I\"C:\\Users\\PC\\projet\\Princesse\\modele\\include\" -c \"C:/Users/PC/projet/Princesse/modele/src/modele.cpp\"", "file": "C:/Users/PC/projet/Princesse/modele/src/modele.cpp"},
+  {"directory": "C:\\Users\\PC\\projet\\Princesse\\tests", "command": "\"C:/Users/PC/AppData/Local/Programs/NKCode/tools/compilers/llvm-mingw/bin/x86_64-w64-mingw32-clang++.exe\" -std=c++17 -I\"C:\\Users\\PC\\projet\\Princesse\\modele\\include\" -c \"C:/Users/PC/projet/Princesse/tests/src/main.cpp\"", "file": "C:/Users/PC/projet/Princesse/tests/src/main.cpp"}
+]
