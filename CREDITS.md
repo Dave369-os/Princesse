@@ -4,4 +4,5 @@ Le reste du projet a été mis à bien sans contrainte nécessitant une aide ext
 
 ## Semaine 2
 **Claude AI** pour l'explication detaille du jalon, comment s'y prendre pour les affichage et role de certains outils
+
 **Aines Academique** sur comment structurer un projet et et commendre la tache qui nous est attribuee.
