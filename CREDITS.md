@@ -5,4 +5,6 @@ Le reste du projet a été mis à bien sans contrainte nécessitant une aide ext
 ## Semaine 2
 **Claude AI** pour l'explication detaille du jalon, comment s'y prendre pour les affichage et role de certains outils
 
-**Aines Academique** sur comment structurer un projet et et commendre la tache qui nous est attribuee.
+**Aines Academique** sur comment structurer un projet et commendre la tache qui nous est attribuee.
+
+**Meta Ai** pour apprendre la bibliotheque *fstream* et **chrono** , qui aussi indique que lea mesure commence des la mise en place du constructeur,.
