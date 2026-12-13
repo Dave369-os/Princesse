@@ -22,7 +22,7 @@ public:
         Config().height = 600;
         Config().resizable = true;
         Config().clearColor = NkColor2D{25, 28, 40, 255};
-        // on met une operation de 1000 dans ls modele pour voir l'operation a afficher
+        // on met une operation de 1000 dans le modele pour voir l'operation a afficher
         unClient.nom = "Rodolph";
         credit* c = new credit();
         c->id = 1;
@@ -95,7 +95,6 @@ int nkmain(const NkEntryState& etat) {
 void Habeum::OnDraw(nkgui::NkGuiDrawList &dl)
 {
     //On met sur pieds la variable de mesure du debut de la frame, on verifie si on peut mesurer et on mesure si oui.
-    //if(mesure)  debut = std::chrono::steady_clock::now();
     if(mesure){
         auto fin = std::chrono::steady_clock::now();
         duree[nombre_mesures] = std::chrono::duration_cast<std::chrono::milliseconds>(fin - debut).count();
@@ -185,6 +184,4 @@ void Habeum::OnDraw(nkgui::NkGuiDrawList &dl)
             unClient.ajouter(op);
         }
         
-       
-
 }
