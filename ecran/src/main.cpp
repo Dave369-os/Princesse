@@ -4,10 +4,13 @@
 #include <chrono>
 #include "modele.h"
 #include <string>
+#include <fstream>
 
 using namespace nkentseu;
 using namespace nkentseu::renderer;
 using namespace nkentseu::nkgui;
+
+
 
 class Habeum : public NkCanvasGuiApp {
 
@@ -25,6 +28,8 @@ public:
         c->id = 1;
         c->montant = 1000;
         unClient.ajouter(c);
+        
+        debut = std::chrono::steady_clock::now();
     }
 
 protected:
@@ -72,6 +77,12 @@ private:
     char montantBuf[16] = "";
     char motifBuf[64] = "";
     
+    
+    bool mesure = true;      //Variable drapeau qui nous fera arreter la mesure.
+    int nombre_mesures = 0; //qui donne le nombre de fois mesurees.
+    double duree[60] = {0};       //la duree qui Contientles 60 mesures de temps.
+    std::chrono::time_point<std::chrono::steady_clock> debut;  //variable pour initialiser le debut de chaque frame.
+    
 };
 
 
@@ -83,6 +94,30 @@ int nkmain(const NkEntryState& etat) {
 
 void Habeum::OnDraw(nkgui::NkGuiDrawList &dl)
 {
+    //On met sur pieds la variable de mesure du debut de la frame, on verifie si on peut mesurer et on mesure si oui.
+    //if(mesure)  debut = std::chrono::steady_clock::now();
+    if(mesure){
+        auto fin = std::chrono::steady_clock::now();
+        duree[nombre_mesures] = std::chrono::duration_cast<std::chrono::milliseconds>(fin - debut).count();
+
+        std::ofstream fichier("mesures.txt", std::ios::app);
+        fichier<<"mesure "<<std::setw(2)<<std::setfill('0')<<nombre_mesures + 1<<" : "<<duree[nombre_mesures]<<" ms "<<std::endl;
+        nombre_mesures++;
+        debut = fin;
+
+        //On mesure 60 fois, au de la, on arrete
+        if(nombre_mesures == 60){
+            fichier<<"\n\n"<<std::endl;
+            mesure = false;
+            double moyenne = 0;
+            for(int i = 0; i < nombre_mesures; i++) moyenne = moyenne + duree[i];
+            moyenne = moyenne / 60;
+            fichier<<"Moyenne = "<<moyenne<<" ms"<<std::endl;
+
+            //Fermeturedu fichier
+            fichier.close();
+               }
+               }
     
     NkGuiContext &ctx = Gui();
     
@@ -149,5 +184,7 @@ void Habeum::OnDraw(nkgui::NkGuiDrawList &dl)
             op->montant = 500;
             unClient.ajouter(op);
         }
+        
+       
 
 }

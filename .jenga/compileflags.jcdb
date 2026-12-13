@@ -13,3 +13,4 @@ project	ecran
 dir	D:\anime\z\ani-1071\GAP_Project\Princesse\ecran
 std	c++17
 inc	D:\anime\z\ani-1071\GAP_Project\Princesse\NKCanvas\include
+inc	D:\anime\z\ani-1071\GAP_Project\Princesse\modele\include
