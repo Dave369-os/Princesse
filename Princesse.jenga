@@ -92,8 +92,13 @@ with workspace("Princesse"):
 
     # Project: ecran
     with project("ecran"):
-        consoleapp()
-        language("C++")
-        location("ecran")
-        files(["src/**.cpp", "include/**.hpp"])
-        usenkcanvas()
+            consoleapp()
+            language("C++")
+            cppdialect("C++17")
+            location("ecran")
+            files(["src/**.cpp", "include/**.hpp"])
+            usenkcanvas()
+            includedirs(["../modele/include"])
+            links(["modele"])
+            dependson(["modele"])
+        

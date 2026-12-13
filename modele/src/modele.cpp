@@ -1,2 +1,3 @@
-#include "modele.h"
+#include "../include/modele.h"
+#include <string>
 
