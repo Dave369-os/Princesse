@@ -1,0 +1,41 @@
+[2026-12-13 07:19:42.225] [INF] [default] [NkCanvasApp.cpp:362 in ResoudreBackend] -> [nkcanvasapp] backend par defaut de la plateforme = DirectX 11
+[2026-12-13 07:19:42.251] [WRN] [default] [NkContextFactory.cpp:46 in Create] -> [NkContextFactory][DBG] Create begin api=DirectX 11
+[2026-12-13 07:19:42.267] [INF] [default] [NkGpuPolicy.cpp:114 in ApplyPreContext] -> [NkGpuPolicy] api=DirectX 11 pref=Default vendor=Any adapterIndex=-1
+[2026-12-13 07:19:42.268] [WRN] [default] [NkContextFactory.cpp:95 in Create] -> [NkContextFactory][DBG] Context allocated ptr=0x242681312e8
+[2026-12-13 07:19:42.269] [WRN] [default] [NkContextFactory.cpp:97 in Create] -> [NkContextFactory][DBG] Initialize begin
+[2026-12-13 07:19:42.347] [INF] [default] [NkDX11Context.cpp:208 in CreateDeviceAndSwapchain] -> [NkDX11] D3D11CreateDevice OK with 11_1+ (chosen FL=0xB100)
+
+[2026-12-13 07:19:42.349] [INF] [default] [NkDX11Context.cpp:242 in CreateDeviceAndSwapchain] -> [NkDX11] Using adapter #0 vendor=0x1002 device=0x15DD
+
+[2026-12-13 07:19:42.359] [INF] [default] [NkDX11Context.cpp:269 in CreateDeviceAndSwapchain] -> [NkDX11] Device+Swapchain OK (feature level B100, VRAM 1009 MB)
+
+[2026-12-13 07:19:42.361] [INF] [default] [NkDX11Context.cpp:144 in Initialize] -> [NkDX11] Ready a?" DirectX 11 | VRAM 1009 MB
+
+[2026-12-13 07:19:42.363] [WRN] [default] [NkContextFactory.cpp:103 in Create] -> [NkContextFactory][DBG] Initialize success
+[2026-12-13 07:19:42.364] [INF] [default] [NkContextFactory.cpp:105 in Create] -> [NkContextFactory] Context created: DirectX 11
+
+[2026-12-13 07:19:42.364] [INF] [default] [NkRenderer2DFactory.cpp:39 in Create] -> [NkRenderer2DFactory] Creating 2D renderer for API: DirectX 11
+[2026-12-13 07:19:42.393] [INF] [default] [NkDX11Renderer2D.cpp:317 in Initialize] -> [NkDX11-2D] Initialized
+[2026-12-13 07:19:42.394] [INF] [default] [NkRenderer2DFactory.cpp:102 in Create] -> [NkRenderer2DFactory] 2D renderer created: DirectX 11
+[2026-12-13 07:19:42.395] [INF] [default] [NkCanvasApp.cpp:511 in CreateWindowAndTarget] -> [nkcanvasapp] HABEUM - backend graphique retenu = DirectX 11
+[2026-12-13 07:19:42.418] [INF] [default] [NkFontEmbedded.cpp:20475 in AddToAtlas] -> [NkFontEmbedded] Police 'DroidSans' chargee : 20.988px
+
+[2026-12-13 07:19:42.447] [INF] [default] [NkFontEmbedded.cpp:20475 in AddToAtlas] -> [NkFontEmbedded] Police 'DejaVuSansMono' chargee : 20.988px
+
+[2026-12-13 07:19:42.469] [INF] [default] [NkFontAtlas.cpp:621 in Build] -> [NkFontAtlas] Build():884 glyphes rasterises, atlas 1024x1024, 1214 points non nuls
+
+[2026-12-13 07:19:42.495] [INF] [default] [NkFontEmbedded.cpp:20475 in AddToAtlas] -> [NkFontEmbedded] Police 'DroidSans' chargee : 38.8278px
+
+[2026-12-13 07:19:42.523] [INF] [default] [NkFontEmbedded.cpp:20475 in AddToAtlas] -> [NkFontEmbedded] Police 'DejaVuSansMono' chargee : 38.8278px
+
+[2026-12-13 07:19:42.550] [INF] [default] [NkFontAtlas.cpp:621 in Build] -> [NkFontAtlas] Build():884 glyphes rasterises, atlas 2048x2048, 3507 points non nuls
+
+[2026-12-13 07:19:42.573] [INF] [default] [NkFontEmbedded.cpp:20475 in AddToAtlas] -> [NkFontEmbedded] Police 'DroidSans' chargee : 16.3706px
+
+[2026-12-13 07:19:42.602] [INF] [default] [NkFontEmbedded.cpp:20475 in AddToAtlas] -> [NkFontEmbedded] Police 'DejaVuSansMono' chargee : 16.3706px
+
+[2026-12-13 07:19:42.623] [INF] [default] [NkFontAtlas.cpp:621 in Build] -> [NkFontAtlas] Build():884 glyphes rasterises, atlas 1024x1024, 881 points non nuls
+
+[2026-12-13 07:21:04.797] [INF] [default] [NkDX11Renderer2D.cpp:520 in Shutdown] -> [NkDX11-2D] Shutdown
+[2026-12-13 07:21:04.840] [INF] [default] [NkDX11Context.cpp:363 in Shutdown] -> [NkDX11] Shutdown OK
+

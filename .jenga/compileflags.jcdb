@@ -1,11 +1,15 @@
 # jcdb/1  Jenga Compilation DataBase
-compiler	C:/Users/PC/AppData/Local/Programs/NKCode/tools/compilers/llvm-mingw/bin/x86_64-w64-mingw32-clang++.exe
+compiler	C:/Users/user/AppData/Local/NKCode/tools/compilers/llvm-mingw/bin/x86_64-w64-mingw32-clang++.exe
 msvc	0
 project	modele
-dir	C:\Users\PC\projet\Princesse\modele
+dir	D:\anime\z\ani-1071\GAP_Project\Princesse\modele
 std	c++17
-inc	C:\Users\PC\projet\Princesse\modele\include
+inc	D:\anime\z\ani-1071\GAP_Project\Princesse\modele\include
 project	tests
-dir	C:\Users\PC\projet\Princesse\tests
+dir	D:\anime\z\ani-1071\GAP_Project\Princesse\tests
 std	c++17
-inc	C:\Users\PC\projet\Princesse\modele\include
+inc	D:\anime\z\ani-1071\GAP_Project\Princesse\modele\include
+project	ecran
+dir	D:\anime\z\ani-1071\GAP_Project\Princesse\ecran
+std	c++17
+inc	D:\anime\z\ani-1071\GAP_Project\Princesse\NKCanvas\include

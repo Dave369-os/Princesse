@@ -1,75 +1,99 @@
-#pragma once
-#include <string>
-#include <vector>
+import os
+from Jenga import *
+from Jenga.GlobalToolchains import RegisterJengaGlobalToolchains
 
-class personne {
-public:
-    int id = 0;
-    std::string nom;
-    std::string prenom;
-    std::string telephone;
-};
+useconfig("NKCanvas/NKCanvas.jenga")
+with workspace("Princesse"):
+    RegisterJengaGlobalToolchains()
+    configurations(["Debug", "Release"])
+    targetoses([
+        TargetOS.WINDOWS,
+        TargetOS.LINUX,
+        TargetOS.ANDROID,
+        TargetOS.WEB,
+    ])
+    targetarchs([TargetArch.X86_64, TargetArch.ARM64, TargetArch.WASM32])
+    #startproject("Game")
 
-class operation {
-public:
-    int id = 0;
-    std::string date;
-    std::string heure;
-    long montant = 0;
-    virtual ~operation() {}
-    virtual long effet() const = 0;
-};
+    # Android SDK/NDK paths
+    androidsdkpath(os.getenv("ANDROID_SDK_ROOT", ""))
+    androidndkpath(os.getenv("ANDROID_NDK_ROOT", os.getenv("ANDROID_NDK_HOME", "")))
 
-class credit : public operation {
-public:
-    std::string motif;
-    long effet() const override { return montant; }
-};
+    with project("modele"):
+        staticlib()
+        language("C++")
+        cppdialect("C++17")
+        location("modele")
+        files(["src/**.cpp"])
+        includedirs(["include"])
 
-class remboursement : public operation {
-public:
-    long effet() const override { return -montant; }
-};
+    with project("tests"):
+        consoleapp()
+        language("C++")
+        cppdialect("C++17")
+        location("tests")
+        files(["src/**.cpp"])
 
-class client : public personne {
-public:
-    long plafondCredit = 0;
-    std::vector<operation*> operations;
+        # Windows
+        with filter("system:Windows"):
+            usetoolchain("clang-mingw")
 
-    client() {}
-    client(const client&) = delete;
-    client& operator=(const client&) = delete;
+        # Linux
+        with filter("system:Linux"):
+            usetoolchain("zig-linux-x64")
 
-    ~client() {
-        for (size_t i = 0; i < operations.size(); ++i) {
-            delete operations[i];
-        }
-    }
+        # Android – NativeActivity requires windowedapp()
+        with filter("system:Android"):
+            windowedapp()
+            usetoolchain("android-ndk")
+            androidapplicationid("com.jenga.tools")
+            androidminsdk(24)
+            androidtargetsdk(34)
+            androidabis(["arm64-v8a", "x86_64"])
+            androidnativeactivity(True)
 
-    void ajouter(operation* op) {
-        operations.push_back(op);
-    }
+        # Web
+        with filter("system:Web"):
+            usetoolchain("emscripten")
+            emscripteninitialmemory(16)
 
-    long solde() const {
-        long total = 0;
-        for (size_t i = 0; i < operations.size(); ++i) {
-            total += operations[i]->effet();
-        }
-        return total;
-    }
+    with project("tests"):
+        consoleapp()
+        language("C++")
+        cppdialect("C++17")
+        location("tests")
+        files(["src/**.cpp"])
+        includedirs(["../modele/include"])
+        links(["modele"])
+        dependson(["modele"])
 
-    bool supprimer(int idOperation) {
-        for (size_t i = 0; i < operations.size(); ++i) {
-            if (operations[i]->id == idOperation) {
-                delete operations[i];
-                operations.erase(operations.begin() + i);
-                return true;
-            }
-        }
-        return false;
-    }
-};
+        # Windows
+        with filter("system:Windows"):
+            usetoolchain("clang-mingw")
 
-class Boutiquier : public personne {};
+        # Linux
+        with filter("system:Linux"):
+            usetoolchain("zig-linux-x64")
 
+        # Android – NativeActivity requires windowedapp()
+        with filter("system:Android"):
+            windowedapp()
+            usetoolchain("android-ndk")
+            androidapplicationid("com.jenga.game")
+            androidminsdk(24)
+            androidtargetsdk(34)
+            androidabis(["arm64-v8a", "x86_64"])
+            androidnativeactivity(True)
 
+        # Web
+        with filter("system:Web"):
+            usetoolchain("emscripten")
+            emscripteninitialmemory(16)
+
+    # Project: ecran
+    with project("ecran"):
+        consoleapp()
+        language("C++")
+        location("ecran")
+        files(["src/**.cpp", "include/**.hpp"])
+        usenkcanvas()

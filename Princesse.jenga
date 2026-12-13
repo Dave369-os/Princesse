@@ -2,6 +2,7 @@ import os
 from Jenga import *
 from Jenga.GlobalToolchains import RegisterJengaGlobalToolchains
 
+useconfig("NKCanvas/NKCanvas.jenga")
 with workspace("Princesse"):
     RegisterJengaGlobalToolchains()
     configurations(["Debug", "Release"])
@@ -88,3 +89,11 @@ with workspace("Princesse"):
         with filter("system:Web"):
             usetoolchain("emscripten")
             emscripteninitialmemory(16)
+
+    # Project: ecran
+    with project("ecran"):
+        consoleapp()
+        language("C++")
+        location("ecran")
+        files(["src/**.cpp", "include/**.hpp"])
+        usenkcanvas()
