@@ -2,7 +2,7 @@
 #include <string>
 #include <vector>
 #include <ctime>
-#include <fstream>   // pour lire et écrire le fichier carnet.txt
+#include <fstream>   // pour lire et ecrire le fichier carnet.txt
 
 class personne {
 public:
@@ -12,9 +12,9 @@ public:
     std::string telephone;
     std::string surnom;   // le sujet demande de retrouver un client par son surnom
 
-    // Constructeur qui exige l'id. Sans id, impossible de créer
+    // Constructeur qui exige l'id. Sans id, impossible de creer
     // une personne : l'oubli devient une erreur de compilation.
-    // ": id(id)" copie le paramètre dans le membre avant d'entrer dans le corps.
+    // ": id(id)" copie le parametre dans le membre avant d'entrer dans le corps.
     personne(int id) : id(id) {}
 };
 
@@ -26,19 +26,19 @@ public:
     long montant = 0;
     std::string motif;
     
-    // Constructeur qui exige l'id de l'opération.
+    // Constructeur qui exige l'id de l'operation.
     operation(int id) : id(id) { horodater(); } //chaqu'operation note l'instant de sa creation.
     virtual ~operation() {}
     virtual long effet() const = 0;
 
-    // Change une date "jj/mm/aa" en numéro de jour.
-    // En soustrayant deux numéros, on obtient le nombre de jours entre deux dates.
+    // Change une date "jj/mm/aa" en numero de jour.
+    // En soustrayant deux numeros, on obtient le nombre de jours entre deux dates.
     static long numeroDuJour(const std::string& date) {
         std::tm jour{};
         jour.tm_mday = std::stoi(date.substr(0, 2));
         jour.tm_mon  = std::stoi(date.substr(3, 2)) - 1;    // janvier = 0
-        jour.tm_year = std::stoi(date.substr(6, 2)) + 100;  // "26" = 2026, compté depuis 1900
-        jour.tm_hour = 12;                                  // midi : évite le piège de l'heure d'été
+        jour.tm_year = std::stoi(date.substr(6, 2)) + 100;  // "26" = 2026, compte depuis 1900
+        jour.tm_hour = 12;                                  // midi : evite le piege de l'heure d'ete
         return (long)(std::mktime(&jour) / 86400);          // 86400 secondes dans un jour
     }
     
@@ -55,7 +55,6 @@ public:
         char horodata[16];
         std::strftime(horodata, sizeof(horodata), "%d/%m/%y", &local);
         date = horodata;
-        std::strftime(horodata, sizeof(horodata), "%d/%m/%y", &local);
         std::strftime(horodata, sizeof(horodata), "%H:%M", &local);
         heure = horodata;
     }
@@ -63,8 +62,6 @@ public:
 
 class credit : public operation {
 public:
-    std::string motif;
-
     // operation n'a plus de constructeur sans argument, donc
     // credit doit lui transmettre l'id avec ": operation(id)".
     credit(int id) : operation(id) {}
@@ -73,30 +70,30 @@ public:
 
 class remboursement : public operation {
 public:
-    // Même raison que pour credit, il faut passer l'id à operation.
+    // Meme raison que pour credit, il faut passer l'id a operation.
     remboursement(int id) : operation(id) {}
     long effet() const override { return -montant; }
 };
 
-// La 3e sorte d'opération. On ne rature pas le cahier : on ajoute une
-// ligne qui dit "la ligne n°cible valait `ancien`, elle vaut maintenant `montant`".
+// La 3e sorte d'operation. On ne rature pas le cahier : on ajoute une
+// ligne qui dit "la ligne no cible valait `ancien`, elle vaut maintenant `montant`".
 class correction : public operation {
 public:
-    int cible = 0;          // l'id de la ligne corrigée
+    int cible = 0;          // l'id de la ligne corrigee
     long ancien = 0;        // ce qu'elle valait avant
-    bool surCredit = true;  // vrai si la ligne corrigée est un crédit
+    bool surCredit = true;  // vrai si la ligne corrigee est un credit
 
     correction(int id) : operation(id) {}
 
-    // Ce que la correction change au solde. Exemple : un crédit de 20000
-    // corrigé en 15000 donne -5000. Pour un remboursement, c'est l'inverse.
+    // Ce que la correction change au solde. Exemple : un credit de 20000
+    // corrige en 15000 donne -5000. Pour un remboursement, c'est l'inverse.
     long effet() const override {
         long difference = montant - ancien;
         return surCredit ? difference : -difference;
     }
 };
 
-// Une dette pas encore payée : le crédit d'origine et ce qu'il en reste.
+// Une dette pas encore payee : le credit d'origine et ce qu'il en reste.
 struct dette {
     const credit* origine;
     long reste;
@@ -107,7 +104,7 @@ public:
     long plafondCredit = 0;
     std::vector<operation*> operations;
 
-    // Constructeur qui exige l'id et le transmet à personne.
+    // Constructeur qui exige l'id et le transmet a personne.
     client(int id) : personne(id) {}
     client(const client&) = delete;
     client& operator=(const client&) = delete;
@@ -164,14 +161,14 @@ public:
         return true;
     }
 
-    // Vrai si ce crédit ferait dépasser le plafond.
-    // L'écran l'appelle pendant la saisie, pour avertir AVANT de valider.
+    // Vrai si ce credit ferait depasser le plafond.
+    // L'ecran l'appelle pendant la saisie, pour avertir AVANT de valider.
     bool depasserait(long montant) const {
         return plafondCredit > 0 && solde() + montant > plafondCredit;
     }
 
-    // Le montant d'une ligne après ses corrections
-    // (la dernière correction compte). -1 si la ligne n'existe pas.
+    // Le montant d'une ligne apres ses corrections
+    // (la derniere correction compte). -1 si la ligne n'existe pas.
     long montantActuel(int idOperation) const {
         long valeur = -1;
         for (size_t i = 0; i < operations.size(); ++i) {
@@ -182,9 +179,9 @@ public:
         return valeur;
     }
 
-    // Corrige la ligne n°idCible, qui vaudra `nouveauMontant`.
+    // Corrige la ligne no idCible, qui vaudra `nouveauMontant`.
     // Refuse : ligne introuvable, ligne qui est une correction,
-    // montant nul ou négatif, ou solde qui deviendrait négatif.
+    // montant nul ou negatif, ou solde qui deviendrait negatif.
     bool corriger(int idOp, int idCible, long nouveauMontant) {
         operation* visee = nullptr;
         for (size_t i = 0; i < operations.size(); ++i) {
@@ -216,8 +213,8 @@ public:
         return true;
     }
 
-    // Les crédits pas encore payés, du plus ancien au plus récent :
-    // tout ce qui a été remboursé est enlevé aux crédits, en commençant par le plus ancien.
+    // Les credits pas encore payes, du plus ancien au plus recent :
+    // tout ce qui a ete rembourse est enleve aux credits, en commencant par le plus ancien.
     std::vector<dette> dettesRestantes() const {
         long paye = 0;
         for (size_t i = 0; i < operations.size(); ++i) {
@@ -250,7 +247,7 @@ public:
     Boutiquier(int id) : personne(id) {}
 };
 
-// Les sommes dues, rangées par âge, pour l'histogramme.
+// Les sommes dues, rangees par age, pour l'histogramme.
 struct tranches {
     long moinsDUneSemaine = 0;
     long moinsDUnMois = 0;
@@ -258,26 +255,26 @@ struct tranches {
 };
 
 // Le carnet contient tous les clients de la boutique.
-// Il crée les clients avec new et les détruit lui-même : pas de fuite.
+// Il cree les clients avec new et les detruit lui-meme : pas de fuite.
 class carnet {
 public:
     std::vector<client*> clients;
 
     carnet() {}
-    carnet(const carnet&) = delete;              // pas de copie : un seul propriétaire
+    carnet(const carnet&) = delete;              // pas de copie : un seul proprietaire
     carnet& operator=(const carnet&) = delete;
     ~carnet() { vider(); }
 
-    // La date du jour : une opération neuve la note déjà (grâce à horodater).
+    // La date du jour : une operation neuve la note deja (grace a horodater).
     std::string dateDuJour() const { credit essai(0); return essai.date; }
 
-    // Détruit tous les clients (leur destructeur détruit leurs opérations).
+    // Detruit tous les clients (leur destructeur detruit leurs operations).
     void vider() {
         for (size_t i = 0; i < clients.size(); ++i) delete clients[i];
         clients.clear();
     }
 
-    // Crée un client et le range. Refuse (nullptr) un nom vide ou un plafond négatif.
+    // Cree un client et le range. Refuse (nullptr) un nom vide ou un plafond negatif.
     client* nouveauClient(int id, const std::string& nom, long plafond, const std::string& surnom) {
         if (nom.empty() || plafond < 0) return nullptr;
         client* c = new client(id);
@@ -301,7 +298,7 @@ public:
     }
 
     // Les clients dont le nom ou le surnom contient `lettres` (majuscules ou non),
-    // triés par nom. Si `lettres` est vide : tous les clients.
+    // tries par nom. Si `lettres` est vide : tous les clients.
     std::vector<client*> rechercher(std::string lettres) const {
         for (size_t i = 0; i < lettres.size(); ++i) {           // "TCHOU" -> "tchou"
             if (lettres[i] >= 'A' && lettres[i] <= 'Z') lettres[i] += 'a' - 'A';
@@ -316,13 +313,13 @@ public:
         }
         for (size_t i = 1; i < trouves.size(); ++i) {           // tri par insertion
             for (size_t j = i; j > 0 && trouves[j - 1]->nom > trouves[j]->nom; --j) {
-                std::swap(trouves[j], trouves[j - 1]);           // échange les deux voisins
+                std::swap(trouves[j], trouves[j - 1]);           // echange les deux voisins
             }
         }
         return trouves;
     }
 
-    // L'âge des dettes de tous les clients, compté depuis `aujourdhui` ("jj/mm/aa").
+    // L'age des dettes de tous les clients, compte depuis `aujourdhui` ("jj/mm/aa").
     tranches anciennete(const std::string& aujourdhui) const {
         tranches t;
         long jour = operation::numeroDuJour(aujourdhui);
@@ -338,7 +335,7 @@ public:
         return t;
     }
 
-    // Écrit le carnet : une ligne par client, puis une par opération. false si échec.
+    // Ecrit le carnet : une ligne par client, puis une par operation. false si echec.
     bool enregistrer(const std::string& chemin) const {
         std::ofstream f(chemin);
         if (!f) return false;
@@ -354,7 +351,7 @@ public:
                 else if (co != nullptr) f << "CORRECTION|";
                 else                    f << "REMBOURSEMENT|";
                 f << op->id << "|" << op->date << "|" << op->heure << "|" << op->montant;
-                if (cr != nullptr) f << "|" << cr->motif;    // le motif est rangé dans credit
+                if (cr != nullptr) f << "|" << cr->motif;    // seul un credit a un motif
                 if (co != nullptr) f << "|" << co->cible << "|" << co->ancien;
                 f << "\n";
             }
@@ -367,10 +364,10 @@ public:
         std::ifstream f(chemin);
         if (!f) return false;
         vider();
-        client* courant = nullptr;    // les opérations vont au dernier CLIENT lu
+        client* courant = nullptr;    // les operations vont au dernier CLIENT lu
         std::string ligne;
         while (std::getline(f, ligne)) {
-            // Découpe la ligne aux '|' : "CREDIT|1|..." -> m[0]="CREDIT", m[1]="1", ...
+            // Decoupe la ligne aux '|' : "CREDIT|1|..." -> m[0]="CREDIT", m[1]="1", ...
             std::vector<std::string> m;
             size_t debut = 0, barre;
             while ((barre = ligne.find('|', debut)) != std::string::npos) {
@@ -389,7 +386,7 @@ public:
                 clients.push_back(courant);
                 continue;
             }
-            if (courant == nullptr || m.size() < 5) continue;   // ligne vide ou abîmée
+            if (courant == nullptr || m.size() < 5) continue;   // ligne vide ou abimee
 
             operation* op = nullptr;
             if (m[0] == "CREDIT") {
@@ -402,7 +399,7 @@ public:
                 correction* co = new correction(std::stoi(m[1]));
                 co->cible = std::stoi(m[5]);
                 co->ancien = std::stol(m[6]);
-                // la ligne corrigée est déjà lue (elle est plus haut dans le fichier)
+                // la ligne corrigee est deja lue (elle est plus haut dans le fichier)
                 for (size_t j = 0; j < courant->operations.size(); ++j) {
                     if (courant->operations[j]->id == co->cible) {
                         co->surCredit = (dynamic_cast<credit*>(courant->operations[j]) != nullptr);
