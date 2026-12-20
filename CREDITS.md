@@ -7,4 +7,14 @@ Le reste du projet a été mis à bien sans contrainte nécessitant une aide ext
 
 **Aines Academique** sur comment structurer un projet et commendre la tache qui nous est attribuee.
 
-**Meta Ai** pour apprendre la bibliotheque *fstream* et **chrono** , qui aussi indique que lea mesure commence des la mise en place du constructeur.
+**Meta Ai** pour apprendre la bibliotheque *fstream* et **chrono** , qui aussi indique que lea mesure commence des l
+
+## Semaine 3
+* Claude AI  utilise pour l'explication et application detaille du transfer du clavier vers l'ecran (avec code),certaines 
+bibliotheques nkentseu, "ctime"..
+
+* Aines academique  clavier a l'ecran, 
+
+* tuto  code test
+
+* De la premiere ligne a la premiere image

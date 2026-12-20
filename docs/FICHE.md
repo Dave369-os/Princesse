@@ -22,13 +22,10 @@ ecrire a la main, dettes,remboursement,calcul du sol de ses clients.
 4.Formulaire d'ajout/supprimer de credits(avec avertissement de plafond)
 
 
-5.Historiques des credits
+5.Historigramme d'anienneté des dettes: mois-semaines-jours
 
 
-6.Historigramme d'anienneté des dettes: mois-semaines-jours
-
-
-7.Historique credits: nom, prenom, date, heure, motif, montant.
+6.Historique credits: nom, prenom, date, heure, motif, montant.
 
 
 
