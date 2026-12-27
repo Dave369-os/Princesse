@@ -33,6 +33,7 @@ with workspace("Princesse"):
         cppdialect("C++17")
         location("tests")
         files(["src/**.cpp"])
+        includedirs(["include"])
 
         # Windows
         with filter("system:Windows"):
