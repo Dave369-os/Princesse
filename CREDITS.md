@@ -20,3 +20,6 @@ bibliotheques nkentseu, "ctime"..
 * De la premiere ligne a la premiere image
 
 * **Claude code** pour trouver comment faire l'arborescence dans le fichier txt et pour l'explication de l'utilisation de **fstream**.
+
+## Semaine 4
+* Claude code pour aider a corriger des erreurs semantiques sur le test dans test/src.
