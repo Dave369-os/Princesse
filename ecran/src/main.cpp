@@ -4,6 +4,7 @@
 #include <chrono>
 #include "modele.h"
 #include <string>
+#include <iomanip>
 #include <fstream>
 
 
@@ -40,21 +41,18 @@ class Habeum : public NkCanvasGuiApp {
 
 public:
 
-    // ": unClient(1)" : client n'a plus de constructeur sans argument,
-    // donc le membre unClient doit recevoir son id avant le corps du constructeur.
-    Habeum() : unClient(1) {
+    //desormais le client viendra du carnet
+    Habeum()  {
         Config().title = "HABEUM";
         Config().width = 800;
         Config().height = 600;
         Config().resizable = true;
         Config().clearColor = NkColor2D{25, 28, 40, 255};
-        // on met une operation de 1000 dans le modele pour voir l'operation a afficher
-        unClient.nom = "Rodolph";
-        // L'id se donne à la création : "c->id = 1" n'est plus possible
-        // puisque le constructeur de credit le prend en paramètre.
-        credit* c = new credit(1);
-        c->montant = 1000;
-        unClient.ajouter(c);
+        
+        for (const operation* op : unClient.operations)
+            if(op->id >= prochainIdOperation) prochainIdOperation = op->id +1;
+        
+      
 
         debut = std::chrono::steady_clock::now();
     }
@@ -130,7 +128,14 @@ private:
 
     bool confirme = false;
     //l'ecran possede un objet de modele a afficher
-    client unClient;
+    carnet livre;
+    client& unClient{premier()};
+    client& premier(){
+        livre.charger("carnet.txt");
+        if(livre.clients.empty())
+           livre.nouveauClient(1, "TADJUIDJE Rodolph", 0, "");
+             return *livre.clients[0];
+    }
     //donne un numero id a chaque nouvelle operation
     int prochainIdOperation = 2;
     bool clicDejaTraite = false;
@@ -239,6 +244,7 @@ void Habeum::OnDraw(nkgui::NkGuiDrawList &dl)
             op->montant = 1000;
             op->motif = "achat";
             unClient.ajouter(op);
+            livre.enregistrer("carnet.txt");
         }
 
         if (Button(ctx, "Rembourser 500", NkRect({250.f, 520.f, 200.f, 45.f})) && !clicDejaTraite)
@@ -248,6 +254,8 @@ void Habeum::OnDraw(nkgui::NkGuiDrawList &dl)
             remboursement* op = new remboursement(prochainIdOperation++);
             op->montant = 500;
             unClient.ajouter(op);
+            //pour ne rien perdre a la fermeture
+            livre.enregistrer("carnet.txt");
         }
 
 }

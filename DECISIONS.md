@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 ## Semaine 2 
 La mesure du temps entre les frames a ete complexe, car il etait impossible de savoir ou mettre les varibles de detection de temps, il etai auss complique de ranger les variables de mesures. Il nous a ete conseille par **Meta  AI** de mesurer 60 fois entre des frames successifs car les premieres frames sont souvent lentes a cause du demarage de l'ordinateur,
 =======
@@ -36,4 +35,4 @@ int main()
         printf("printf %d : %.9f s\n", k + 1, durees[k]);
     return 0;
 }
->>>>>>> ad1992a (Exo 8 : mesures Debug)
+ ad1992a (Exo 8 : mesures Debug)
