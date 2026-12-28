@@ -1,6 +1,6 @@
 #include <iostream>
+#include <cstdio>     // pour std::remove (effacer le fichier d'essai)
 #include "modele.h"
-
 
 static int echecs = 0;
 static int total = 0;   // compte les etapes au lieu d'ecrire 10 a la main
@@ -70,38 +70,51 @@ int main() {
     verifier(18, "date remplie", (long)!derniereCredit->date.empty(), 1);
     verifier(19, "heure remplie", (long)!derniereCredit->heure.empty(), 1);
     verifier(20, "motif conservé", (long)(derniereCredit->motif == "huile"), 1);
-    
-    
+
+    // --- Correction d'une ligne ---
+    client papa(2);
+    papa.nom = "Tchoupa";
+    papa.ajouterCredit(1, 20000, "riz");
+    verifier(21, "corriger le crédit 1 en 15000", papa.corriger(2, 1, 15000), 1);
+    verifier(22, "solde après correction", papa.solde(), 15000);
+    verifier(23, "montant actuel de la ligne 1", papa.montantActuel(1), 15000);
+    verifier(24, "corriger une ligne introuvable : refusé", papa.corriger(3, 99, 1000), 0);
+
+    // --- Plafond : avertir avant de valider ---
+    verifier(25, "mama dépasserait avec 5000", mama.depasserait(5000), 1);
+    verifier(26, "mama ne dépasserait pas avec 1000", mama.depasserait(1000), 0);
+
     // --- Carnet : clients et recherche ---
-        carnet c;
-        client* a = c.nouveauClient(1, "Ngono", 10000, "Mama");
-        client* b = c.nouveauClient(2, "Abena", 0, "Tchoupi");
-        verifier(27, "nom vide : refusé", c.nouveauClient(3, "", 1000, "") == nullptr, 1);
-        verifier(28, "nombre de clients", (long)c.clients.size(), 2);
-        a->ajouterCredit(1, 3000, "savon");
-        verifier(29, "recherche \"TCHOU\" (surnom)", (long)c.rechercher("TCHOU").size(), 1);
-        verifier(30, "recherche vide : Abena en premier", c.rechercher("")[0] == b, 1);
-        verifier(31, "supprimer un client qui doit : refusé", c.supprimerClient(1), 0);
+    carnet c;
+    client* a = c.nouveauClient(1, "Ngono", 10000, "Mama");
+    client* b = c.nouveauClient(2, "Abena", 0, "Tchoupi");
+    verifier(27, "nom vide : refusé", c.nouveauClient(3, "", 1000, "") == nullptr, 1);
+    verifier(28, "nombre de clients", (long)c.clients.size(), 2);
+    a->ajouterCredit(1, 3000, "savon");
+    verifier(29, "recherche \"TCHOU\" (surnom)", (long)c.rechercher("TCHOU").size(), 1);
+    verifier(30, "recherche vide : Abena en premier", c.rechercher("")[0] == b, 1);
+    verifier(31, "supprimer un client qui doit : refusé", c.supprimerClient(1), 0);
 
-        // --- Anciennete des dettes ---
-        a->operations[0]->date = "01/01/26";   // on vieillit la dette pour le test
-        tranches t = c.anciennete("20/12/26");
-        verifier(32, "dette de plus d'un mois", t.plus, 3000);
-        verifier(33, "dette de moins d'une semaine", t.moinsDUneSemaine, 0);
+    // --- Anciennete des dettes ---
+    a->operations[0]->date = "01/01/26";   // on vieillit la dette pour le test
+    tranches t = c.anciennete("20/12/26");
+    verifier(32, "dette de plus d'un mois", t.plus, 3000);
+    verifier(33, "dette de moins d'une semaine", t.moinsDUneSemaine, 0);
 
-        // --- Fichier carnet.txt ---
-        verifier(34, "enregistrer", c.enregistrer("essai_carnet.txt"), 1);
-        carnet relu;
-        verifier(35, "charger", relu.charger("essai_carnet.txt"), 1);
-        verifier(36, "clients relus", (long)relu.clients.size(), 2);
-        verifier(37, "solde relu de Ngono", relu.clients[0]->solde(), 3000);
-        verifier(38, "motif relu", relu.clients[0]->operations[0]->motif == "savon", 1);
-        verifier(39, "date d'origine gardée", relu.clients[0]->operations[0]->date == "01/01/26", 1);
-        std::remove("essai_carnet.txt");   // efface le fichier d'essai
-        verifier(40, "supprimer un client qui ne doit rien", c.supprimerClient(2), 1);
+    // --- Fichier carnet.txt ---
+    verifier(34, "enregistrer", c.enregistrer("essai_carnet.txt"), 1);
+    carnet relu;
+    verifier(35, "charger", relu.charger("essai_carnet.txt"), 1);
+    verifier(36, "clients relus", (long)relu.clients.size(), 2);
+    verifier(37, "solde relu de Ngono", relu.clients[0]->solde(), 3000);
+    verifier(38, "motif relu", relu.clients[0]->operations[0]->motif == "savon", 1);
+    verifier(39, "date d'origine gardée", relu.clients[0]->operations[0]->date == "01/01/26", 1);
+    std::remove("essai_carnet.txt");   // efface le fichier d'essai
+    verifier(40, "supprimer un client qui ne doit rien", c.supprimerClient(2), 1);
 
-        std::cout << (total - echecs) << " étapes sur " << total << " : "
-                  << (echecs == 0 ? "la logique est juste.\n" : "il y a des erreurs.\n");
-        return echecs == 0 ? 0 : 1;
-    }
-    
+    std::cout << (total - echecs) << " étapes sur " << total << " : "
+              << (echecs == 0 ? "la logique est juste.\n" : "il y a des erreurs.\n");
+              
+              
+    return echecs == 0 ? 0 : 1;
+}

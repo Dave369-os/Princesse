@@ -25,7 +25,7 @@ public:
     std::string heure;
     long montant = 0;
     std::string motif;
-
+    
     // Constructeur qui exige l'id de l'operation.
     operation(int id) : id(id) { horodater(); } //chaqu'operation note l'instant de sa creation.
     virtual ~operation() {}
@@ -41,7 +41,7 @@ public:
         jour.tm_hour = 12;                                  // midi : evite le piege de l'heure d'ete
         return (long)(std::mktime(&jour) / 86400);          // 86400 secondes dans un jour
     }
-
+    
     private:
     //lit l'horloge de la machine et remplit la date.
     void horodater(){
@@ -112,8 +112,8 @@ public:
     ~client() {
         for (size_t i = 0; i < operations.size(); ++i) {
             delete operations[i];
-
-
+            
+            
         }
     }
 
@@ -139,7 +139,7 @@ public:
         }
         return false;
     }
-
+    
     // Refuse : montant nul ou negatif, ou dette qui depasserait le plafond.
     // Un plafond a 0 veut dire "pas de plafond".
     bool ajouterCredit(int idOp, long montant, const std::string& motif) {
@@ -239,7 +239,7 @@ public:
         std::vector<dette> d = dettesRestantes();
         return d.empty() ? "" : d[0].origine->date;
     }
-
+    
 };
 
 class Boutiquier : public personne {
